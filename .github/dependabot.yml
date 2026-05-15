@@ -1,0 +1,30 @@
+# Dependabot version updates — AOS-719 (S18), org-wide rollout.
+#
+# Shipped IN the LITE starter template so every cohort repo created from it
+# inherits proactive dependency hygiene. Inert until the cohort repo adds
+# npm dependencies or GitHub Actions workflows — pre-configured by design.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      npm-all:
+        patterns: ["*"]
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions-all:
+        patterns: ["*"]
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(ci)"
